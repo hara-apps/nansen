@@ -234,7 +234,7 @@ function qp(k) {
   } catch (e) { return ''; }
 }
 
-var VERSION = 'e9916c599faf';
+var VERSION = 'afc562de5a71';
 
 /* АДРЕС ЯЩИКА: параметр ?api выигрывает у вшитого. Так одна и та же страница работает и с
    прода, и со стенда - ровно как в Медиаплеере, и по той же причине. */
@@ -2206,6 +2206,12 @@ for (var i = 0; i < TABS.length; i++) {
     return function () { show(w); };
   })(TABS[i][0]);
 }
+/* ЭКРАН ПАРАМЕТРОМ ССЫЛКИ (Ren 03.12): «Торговля» открывает отсюда карту ликвидаций по своему тикеру
+   (screen=t_liq&token=BTC) и живую ленту (screen=t_feed). Только экраны из TABS - чужое слово мимо. */
+(function () {
+  var sc = qp('screen');
+  for (var i = 0; i < TABS.length; i++) if (TABS[i][0] === sc) { show(sc); break; }
+})();
 
 heroRender();
 if (HERO.market) {
